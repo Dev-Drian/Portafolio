@@ -1,20 +1,19 @@
 import type { Metadata } from "next";
-import { Urbanist } from "next/font/google";
+import { Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/pagination';
 
 import Navbar from "@/components/navbar";
 import Header from "@/components/header";
-import PageLoader from "@/components/page-loader";
-import InteractiveBackground from "@/components/interactive-background";
 
-const urbanist = Urbanist({ subsets: ["latin"] });
+const font = Schibsted_Grotesk({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "AdrianDev | Full Stack Developer",
-  description: "Portafolio profesional de Adrian Castro - Desarrollador Full Stack especializado en Laravel, Vue.js, React y más",
+  title: {
+    default: "Adrian Castro, desarrollador full stack en Cartagena",
+    template: "%s | Adrian Castro",
+  },
+  description:
+    "Software a la medida para negocios: CRM, portales y asistentes con IA. Adrian Castro, desarrollador full stack en Cartagena, Colombia.",
 };
 
 export default function RootLayout({
@@ -24,14 +23,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es">
-      <body className={urbanist.className}>
-        <PageLoader />
-        <InteractiveBackground />
-        <div className="relative z-10">
+      <body className={font.className}>
+        <Header />
+        <main className="mx-auto w-full max-w-6xl px-5 pb-32 pt-10 sm:px-8 sm:pt-16 md:pb-24">
           {children}
-        </div>
-        <Navbar/>
-        <Header/>
+        </main>
+        <Navbar />
       </body>
     </html>
   );

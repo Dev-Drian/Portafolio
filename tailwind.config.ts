@@ -1,20 +1,17 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
-  content: [
-    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./app/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+  content: ["./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}"],
   theme: {
     extend: {
-      colors:{
-        secondary: "#fce762",
-        darkBg:"#232528"
-      },
-      backgroundImage: {
-        "gradient-cover":
-        "linear-gradient(90.21deg, rgba(170, 54, 124, 0.5) -5.91%, rgba(74, 47, 189, 0.5) 111.58%)"
+      colors: {
+        tinta: "#0E1526",
+        panel: "#172138",
+        linea: "#2C3854",
+        niebla: "#F2F5FB",
+        tenue: "#AEB9D1",
+        ocre: "#FFC145",
+        mar: "#7FB2FF",
       },
     },
   },
